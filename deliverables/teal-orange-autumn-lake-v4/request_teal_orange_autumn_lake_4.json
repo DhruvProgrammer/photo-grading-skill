@@ -1,0 +1,76 @@
+{
+  "schema": "photo-grading/request@1",
+  "project": {
+    "project_id": "teal-orange-autumn-lake-v4",
+    "options": {
+      "overwrite": true
+    },
+    "source": {
+      "source_id": "photo.png",
+      "path": "photo.png"
+    },
+    "operations": [
+      {
+        "op_id": "corr",
+        "type": "PHOTO_CORRECTION",
+        "input": "source",
+        "parameters": {
+          "white_balance_temperature": 6500,
+          "white_balance_tint": 0,
+          "exposure": 0.03,
+          "contrast": 6,
+          "highlights": -22,
+          "shadows": 0,
+          "blacks": -6,
+          "whites": -10,
+          "vibrance": 8,
+          "saturation": 0,
+          "clarity": 7,
+          "sharpness": 10,
+          "tone_blacks": 0.0,
+          "tone_shadows": 0.12,
+          "tone_midtones": 0.485,
+          "tone_highlights": 0.82,
+          "tone_whites": 0.972
+        }
+      },
+      {
+        "op_id": "split",
+        "type": "PHOTO_LUT_APPLY",
+        "input": "op:corr",
+        "parameters": {
+          "lut_path": "split_teal_orange_oklab.cube",
+          "strength": 1.0
+        }
+      },
+      {
+        "op_id": "hsl",
+        "type": "PHOTO_HSV",
+        "input": "op:split",
+        "parameters": {
+          "orange_hue": -12,
+          "orange_saturation": 8,
+          "orange_luminance": 5,
+          "yellow_hue": -16,
+          "yellow_saturation": 6,
+          "yellow_luminance": 4,
+          "green_hue": 16
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "output_id": "png",
+        "operation": "op:hsl",
+        "path": "teal_orange_autumn_lake_4.png",
+        "format": "png"
+      },
+      {
+        "output_id": "jpg",
+        "operation": "op:hsl",
+        "path": "teal_orange_autumn_lake_4.jpg",
+        "format": "jpg"
+      }
+    ]
+  }
+}
