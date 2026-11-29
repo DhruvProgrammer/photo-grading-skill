@@ -1,6 +1,10 @@
 # Teal + Orange — Autumn Lakeside v4
 
-Source: `photo.png` (500 x 889, PNG rgb24). Final: `teal_orange_autumn_lake_4.png` / `.jpg`.
+**Status: locked final export — 8/10.** No further grading planned; the remaining
+upper-ridge haze is atmospheric depth in the scene, and pushing contrast there would
+crunch the pine needles. `teal_orange_autumn_lake_4.png` / `.jpg` are the final files.
+
+Source: `photo.png` (500 x 889, PNG rgb24).
 Built from the 7.5/10 v3 note:
 
 > Brightest Sand & Right-Side Canopy Edges Still Near the Ceiling … Pulling just the top
