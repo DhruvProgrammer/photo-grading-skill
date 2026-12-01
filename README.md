@@ -349,6 +349,7 @@ python -m pytest -q       # 86 unit + validation tests
 | [docs/security.md](docs/security.md) | full enforcement table |
 | [docs/testing.md](docs/testing.md) | test coverage |
 | [knowledge.md](knowledge.md) | color grading technique guide: correction order, tone and highlight recovery, HSL per family, split toning, OKLab critic and optimizer, scene playbooks, QA thresholds, engine invariants |
+| [skills/cinematic-reference-lookup/SKILL.md](skills/cinematic-reference-lookup/SKILL.md) | bundled companion skill: look up real film frames and palettes and turn a verbal look into concrete grade values before writing a request |
 
 ## Relationship to the other skills
 
@@ -357,6 +358,16 @@ one permanent image, a look that must survive, skin-tone protection, and restrai
 (overcooked grades date fast). This skill is the photo execution engine; **video-production-agent
 and video-editing-skill** decide looks for video; **color-grading-skill** (the video sibling
 this repo was converted from) executes HDR→SDR, retags and LUTs for video.
+
+Bundled here is **cinematic-reference-lookup** (`skills/cinematic-reference-lookup/`): it
+looks up real frames on [Film-Grab](https://film-grab.com) and palettes on
+[Movies In Color](https://moviesincolor.com) and turns a verbal look ("Gotham", "moody noir",
+"like The Batman") into concrete grading values. It decides *what* to aim for; this skill
+executes *how*. To use both, install it next to this one:
+
+```bash
+cp -r skills/cinematic-reference-lookup ~/.config/opencode/skills/    # or .opencode/skills/
+```
 
 ## Support
 
