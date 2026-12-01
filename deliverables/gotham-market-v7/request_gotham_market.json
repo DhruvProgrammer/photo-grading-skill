@@ -1,0 +1,65 @@
+{
+  "schema": "photo-grading/request@1",
+  "project": {
+    "project_id": "gotham-market-v7",
+    "options": {
+      "overwrite": true
+    },
+    "source": {
+      "source_id": "photo.png",
+      "path": "photo.png"
+    },
+    "operations": [
+      {
+        "op_id": "corr",
+        "type": "PHOTO_CORRECTION",
+        "input": "source",
+        "parameters": {
+          "white_balance_temperature": 5000,
+          "white_balance_tint": 0,
+          "exposure": -0.65,
+          "contrast": 12,
+          "highlights": -24,
+          "shadows": 14,
+          "blacks": -20,
+          "whites": -6,
+          "vibrance": -4,
+          "saturation": -8,
+          "clarity": 12,
+          "sharpness": 8,
+          "tone_blacks": 0.0,
+          "tone_shadows": 0.1,
+          "tone_midtones": 0.52,
+          "tone_highlights": 0.85,
+          "tone_whites": 0.96
+        }
+      },
+      {
+        "op_id": "reds",
+        "type": "PHOTO_HSV",
+        "input": "op:corr",
+        "parameters": {
+          "red_saturation": 8,
+          "red_luminance": -4
+        }
+      },
+      {
+        "op_id": "gotham",
+        "type": "PHOTO_LUT_APPLY",
+        "input": "op:reds",
+        "parameters": {
+          "lut_path": "gotham_split.cube",
+          "strength": 1.0
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "output_id": "png",
+        "operation": "op:gotham",
+        "path": "gotham_market_base.png",
+        "format": "png"
+      }
+    ]
+  }
+}
