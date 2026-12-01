@@ -67,4 +67,13 @@ saturation by saturation/100 within its zone. `blending` mixes the tinted LUT ba
 identity; `balance` moves the zone boundaries. The classic cinematic look is teal shadows
 + orange highlights.
 
+## Companion: cinematic reference lookup
+
+Choosing a look is the caller's job, not this skill's. When the caller has only words
+("Gotham", "moody noir", "like The Batman", a director or era) and needs reference-grounded
+numbers before writing a request, the bundled companion at
+`skills/cinematic-reference-lookup/SKILL.md` studies frames on Film-Grab and palettes on
+Movies In Color, then translates them into concrete hue/saturation/tone values. It informs
+the request the caller writes; execution and every rule above stay unchanged.
+
 See README.md for the schemas, operation table, error codes and provenance.
