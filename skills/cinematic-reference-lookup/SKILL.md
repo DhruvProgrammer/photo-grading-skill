@@ -1,0 +1,108 @@
+---
+name: cinematic-reference-lookup
+description: Look up real cinematic reference on two sites, Film-Grab (film-grab.com, full-frame stills) and Movies In Color (moviesincolor.com, color palettes pulled from films), and translate what you see into concrete color-grading values, then return to the original task. Use this skill whenever the user asks for a "cinematic", "film", "movie-like" or director/cinematographer-style look, names a film, director, DP, genre, era or mood as a look target ("make it feel like Blade Runner", "moody noir", "16mm nostalgic"), asks for a reference or inspiration for a grade, or when a color-grading request is too vague to choose wheel values without seeing an example. Also use it before running photo-grading-skill when no explicit hue/saturation values were given. Do NOT use it for pure technical corrections with explicit values (e.g. "set temperature to 5200K").
+---
+
+# Cinematic Reference Lookup
+
+Goal: when a look is described in words, **go to the reference sites, study real frames and palettes, extract a concrete look recipe, then come back and continue the user's task.** This skill only gathers and interprets reference. It never replaces the user's creative choice and it never stores or redistributes the frames.
+
+## When to trigger
+
+Trigger if any of these is true:
+
+- The user names a film, director, cinematographer, genre, decade, camera or film stock as the target look.
+- The user says "cinematic", "movie look", "film look", "like in <film>" without giving numbers.
+- You are about to call a grading tool (for example `photo-grading`) and would otherwise be guessing hue/saturation values.
+
+Skip it if the user already gave explicit values or a LUT, or only wants a technical fix.
+
+## Workflow
+
+Follow these steps in order. Keep the whole detour short: **at most 2 films, 5 frames and 2 palette posts total.**
+
+### 1. Turn the request into a search target
+
+Pick the most specific handle available, in this order: named film, then cinematographer, then director, then genre plus era plus mood. If the user's words are only a mood ("cold, lonely, night"), choose 1-2 films you know fit and say so in the final summary.
+
+### 2. Choose the source and find the film
+
+The two sites answer different questions. Use both when you can; use one if the other has nothing.
+
+| Site | What it gives you | Best for |
+| --- | --- | --- |
+| Film-Grab (film-grab.com) | Many full frames per film, plus camera, lens and film stock when listed | Tonal feel: contrast, black level, tint in shadows and highlights, grain, skin tones |
+| Movies In Color (moviesincolor.com) | Hand-built color palettes from a still, plus short notes on how color is used | Dominant hues and the palette relationship (complementary, analogous, muted, saturated) |
+
+Rule of thumb: **palette from Movies In Color, tone and texture from Film-Grab.**
+
+Finding a film:
+- Use `web_search` first, for example `film-grab <film title>` or `moviesincolor <film title> color palette`. Search for the cinematographer's name too if the user named one.
+- To browse, fetch an index page (see `references/filmgrab-navigation.md`): Film-Grab has cinematographer, director, genre, year and aspect-ratio indexes. Movies In Color has Films, Directors and Cinematographers pages and tag pages such as `/tagged/color%20palette`.
+- Film-Grab film posts live at `https://film-grab.com/YYYY/MM/DD/<slug>/`. Movies In Color posts live at `https://moviesincolor.com/post/<id>/<slug>`.
+- Movies In Color is an older Tumblr archive, with most posts from roughly 2014-2017. Newer films may only be on Film-Grab.
+
+Only fetch URLs that came from the user, a search result, or a page you already fetched. Never invent URLs.
+
+### 3. Read the posts
+
+**Film-Grab post.** Collect title, year, director, cinematographer (DP), and camera, lenses, film stock and aspect ratio if listed. Then look at the gallery. If you can view images, look at 3-5 frames that show different conditions (a day exterior, a night or interior scene, a close-up with skin, a wide shot). If you cannot view images, say so and rely on the metadata and your knowledge of the film's look, labelled as lower confidence.
+
+**Movies In Color post.** Read the palette image if you can view it, and read the author's notes on how color is used (for example "purple and blue night scene, warm faces"). Treat the palette as the author's interpretation of one still, not as a measurement. A palette shows which colors dominate, not how the image was graded.
+
+### 4. Extract the look (what to observe)
+
+For each frame you view, note in plain words:
+
+| Aspect | What to note |
+| --- | --- |
+| Shadows | tint direction (teal, green, blue, warm brown, neutral), how deep and how lifted the blacks are |
+| Midtones | skin tone treatment, overall saturation (muted / natural / rich) |
+| Highlights | tint (warm, cool, neutral), how bright and how soft the rolloff is |
+| Contrast | flat, medium, punchy |
+| Texture | grain level, softness, halation or bloom |
+| Palette | 2-3 dominant colors and whether they are complementary (cross-check against a Movies In Color palette if you have one) |
+
+### 5. Translate into grading values
+
+Convert the notes into starting values using `references/filmgrab-navigation.md` (hue and saturation cheat sheet). Rules:
+
+- Label every number **ESTIMATED**. These come from eyeballing compressed web stills, not from measurement.
+- Prefer the lower end of a range. Overcooked grades date fast and a gentle grade is easy to push further.
+- Keep skin tones natural unless the reference clearly breaks that rule.
+- If a grading tool with an `analyze` or measurement command is available, run it on your own graded output and compare to what you observed. Measured values replace estimates and are then labelled OBSERVED.
+
+### 6. Come back to the task
+
+Return to what the user originally asked for and continue it. Present a short **Reference summary** first, then proceed:
+
+```
+Reference used
+- <Film> (<year>), dir. <director>, DP <name>, <camera / stock / aspect if known>
+- Links: <Film-Grab post URL>, <Movies In Color post URL if used>
+
+What I took from it (ESTIMATED)
+- Shadows: <tint>, sat ~<n>
+- Midtones: <note>
+- Highlights: <tint>, sat ~<n>
+- Contrast / texture: <note>
+
+Proposed values
+- shadows_hue <n>, shadows_saturation <n>, highlights_hue <n>, highlights_saturation <n>, blending <n>, balance <n>
+
+Next: <the action you are now taking, e.g. running photo-grading plan/run>
+```
+
+If the user is working with `photo-grading-skill`, put the proposed values into a `PHOTO_GRADING` operation and run `plan` before `run`.
+
+## Rules and etiquette
+
+- **Copyright.** Film-Grab stills and the stills behind Movies In Color palettes are copyrighted film frames, shown there under fair dealing or similar educational use. Use them to study a look only. The Movies In Color palettes are also the site author's creative work, so do not copy palette images.
+  - Never download, save, bundle, re-host or embed frames in outputs, repos or packages.
+  - Never write the frames' pixels or filenames into deliverables. Link to the Film-Grab post instead.
+  - Numbers you derive (hue, saturation, contrast notes) are fine to keep and share.
+- **Be gentle with the sites.** Both are small, independent projects. No bulk crawling, no more than the handful of pages needed, no repeated re-fetching.
+- **Quote sparingly.** Paraphrase the post's metadata. Quote at most one short phrase and never reproduce captions or article text.
+- **Be honest about limits.** Web stills are compressed, usually SDR grabs from home-video encodes. They approximate a film's look and are not its exact grade. Say "inspired by" and never claim to reproduce a film's grade.
+- **The user decides.** Offer the proposed values as a starting point and invite adjustment. Do not present the reference's look as objectively correct.
+- **If a site is unreachable** (blocked, down, or no matching film), try the other one. If both fail, say so in one line, fall back to your own knowledge of the look, label the values lower-confidence, and continue.
