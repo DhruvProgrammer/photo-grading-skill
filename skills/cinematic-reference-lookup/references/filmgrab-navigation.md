@@ -124,3 +124,101 @@ User: "Grade this street photo like a moody night scene from a neo-noir."
 3. Observations: blue-teal shadows (palette and frames agree), low-saturation midtones, small warm accents from street lights, medium-high contrast (from frames).
 4. Proposed values (ESTIMATED): shadows hue 210 sat 25, midtones sat 5, highlights hue 45 sat 8, blending 60, balance -10.
 5. Return to the task: show the Reference summary, then build the `PHOTO_GRADING` request and run `plan` before `run`.
+
+
+> **Calibration honesty (#3):** the numeric `hue`/`sat` values in this table (and any cheat-sheet numbers)
+> are **uncalibrated ESTIMATED starting points**, not measured facts. **Calibrate on the actual grading
+> tool** (neutral gray ramp + measure on user image + own output; verify hue-angle convention: `PHOTO_GRADING`
+> wheel hue is **relative rotation, not absolute**; `photo-grading` `PHOTO_ANALYZE` uses **OKLab hue**;
+> `PHOTO_HSV` per-family ±40°; `PHOTO_GRADING` hue 0-360 differs from `PHOTO_HSV` and OKLab). **Can't force
+> source-green→teal past tool limits; shadows already blue-violet ~263° can't reach ~200° teal in additive
+> constant-lightness LUT; contrast affects color; contrast≠sharpness; no added clipping; can't verify blind;
+> measured limits in SKILL.md.** Lower-end + ESTIMATED + adjust after viewing + measure→adjust ≤2 (OBSERVED).
+
+### Additional look vocabulary (ESTIMATED; reconcile with source + calibration)
+
+| Look | Shadows | Midtones | Highlights | Notes |
+| --- | --- | --- | --- | --- |
+| Bleach bypass | deep, low-sat, slight cool | reduced sat | slightly flat, not blown | cold gritty; silver retention; not pure B and W |
+| Day-for-night | lifted/cool blue teal | cooled | cool, no warm sun | motivated; no added clipping; preserve readability |
+| Cross-process | shifted greens/blues | unusual per-hue | shifted | E-6/C-41 cross; experimental; disciplined |
+| Pastel symmetry | soft, low-contrast | pastel, low sat | soft | symmetry is composition, not a grading op |
+| Sodium-vapor noir | deep teal/navy | muted | warm sodium amber/orange accents | source shadows blue; no shadow-teal guarantee |
+| Neon night | teal/cyan + magenta accents | muted | warm/cool neon | no neon added beyond source; no clipping; managed |
+| 70s grain | lifted blacks, warm | warm amber, slightly flat | warm | grain/halation; `PHOTO_CORRECTION grain` exists but NOT byte-reproducible; separate post |
+| 90s music-video | cool blue/teal | saturated disciplined | contrast | high contrast; vignette separate; not sat blowup |
+| Skip bleach / film-out | retained contrast, subtle tint | retained | retained | *The Batman* (2022) film-out not bleach bypass; no invented |
+| Split complementary | teal base + adjacent accent | complementary accent | adjacent to complement | less tension; "hard to mess up" |
+| Double split / quadratic | hue in blacks + pairs | paired complements | paired | disciplined; dominant + proportions |
+| Accented analogous | adjacent + one opposite accent | adjacent | adjacent | warm accent on cool or vice versa |
+| Monochromatic (Sin City) | one hue deep | one hue | one hue | reds→orange + desat others; disciplined |
+| Hexadic | 6 balanced | 6 | 6 | complex; "less is better" usually |
+
+## Film-stock / camera trait table (#12; NOT grading numbers; film-stock metadata often listed on Film-Grab)
+
+*(Estimated tendencies; real result depends on light/exposure; not measured; can't see; calibration still required.)*
+
+| Stock / system | Tendency | Grading relevance (honest) |
+| --- | --- | --- |
+| Kodak Vision3 500T (tungsten) | warm in daylight, balanced tungsten, grain, warm halation | warm bias; WB; grain/halation separate; not a fixed grade |
+| Kodak Vision3 250D (daylight) | daylight balanced, finer grain | day exterior; WB; not guaranteed |
+| Kodak Portra (stills) | natural skin, soft, muted | skin; muted; reconcile with actual |
+| Cinestill 800T | 800T tungsten + **red halation around lights** | warm night; red halation separate; no added clip; can't measure blind |
+| Fuji Eterna | cinema, muted, smooth | muted; reconcile |
+| ARRI (Alexa LF/CLA etc.) | clean, wide latitude, natural color | highlight recovery; my *The Batman* Alexa note; not a fixed grade |
+| RED | detailed, high resolution, log options | log vs Rec709 note; correction-first; calibration |
+| 16mm | grain, softer, less resolution | protect low-res; grain separate; not byte-reproducible; no sharpening |
+| Film-out / interpositive / skip bleach (e.g. *The Batman* 2022) | not bleach bypass; retained contrast/tint | no invented; reconcile |
+| Night WB / artificial light | mixed temperatures, casts | correction-first WB; don't invent teal; measure |
+
+## Cinematographer tendency table (#13; human-readable tendencies, NOT measured numbers)
+
+*(Estimated, sourced tendencies; not a fixed recipe; reconcile with actual frames + source; can't see.)*
+
+| Cinematographer | Tendency |
+| --- | --- |
+| Roger Deakins | motivated lighting, restraint, naturalistic, disciplined contrast, careful color |
+| Emmanuel Lubezki | natural light, wide, available light, immersive |
+| Darius Khondji | texture, warmth, classic cinematic, controlled |
+| Vittorio Storaro | **saturated, symbolic color**, color as meaning |
+| Peter Doyle | **green + magenta**, **mixed temperatures**, stylized |
+| Greig Fraser | *The Batman* urban noir, steel-teal + amber, film-out, controlled; desaturated; (also Dune) |
+| Claire Mathon | naturalistic, soft, subtle |
+| Rachel Morrison | naturalistic, emotional, available light |
+| Hoyte van Hoytema | IMAX scale, controlled, (natural + artificial) |
+| Bradford Young | mood, low-light, texture, subtle color |
+
+*(Estimated; verify against actual reference frames; no numeric recipe; can't claim reproduce.)*
+
+## Era / genre prior (#14; starting bias, NOT a fixed recipe; reconcile with actual film + source)
+
+- **1970s:** lifted blacks, warm, lower contrast, grain.
+- **1980s:** neon, high contrast, saturated, cool/warm mixed.
+- **2000s:** desaturated, **teal-and-orange**, controlled.
+- **2010s+ digital:** clean, disciplined, retained; reconcile; can't invent.
+- **Genres:** noir/neo-noir (cool shadows + warm accents, low sat, high contrast, deep shadows w/ texture),
+  sci-fi (cool/neon, split, no added clip), western (warm + dusty + low sat + halation), horror (cold +
+  desaturated + heavy shadow w/ structure, no crush), romance (warm + soft + pastel + restraint),
+  documentary/naturalistic (restraint, accurate, match light). ESTIMATED; calibrate; can't verify.
+
+## Day / night / interior recipes (#15; a film has several grades; pick what matches THIS photo's lighting)
+
+| Lighting | Typical | Reconcile with source (Step 0) |
+| --- | --- | --- |
+| Day exterior | naturalistic, restrained, match WB | day source; correct first; don't invent night |
+| Night | teal/cool shadows + small warm accents, motivated, no crush | source already blue ~263°; no shadow-teal guarantee; no added clip |
+| Interior | motivated, mixed temperatures, warm/cool, restrained | match actual lights; WB; can't invent; source-cast |
+| Single photo | **one grade matching THIS photo's lighting**, not whole-film assumption | Step 0; can't see; measure source + output |
+
+## Bundled look library fast path (#8; derived recipe only, no frames; still verify + calibrate)
+
+*Common looks; **ESTIMATED**; **no web trip needed for a starting point; live lookup = "go deeper"**;
+reconcile with source + measure OBSERVED; can't claim reproduce; no frame/pixel copying.*
+
+Blade Runner 2049, Blade Runner, Drive, Moonlight, Mad Max: Fury Road, Amélie, Kill Bill, Wes Anderson
+(Moonrise Kingdom), *The Batman* (2022) Gotham, *The Matrix* green, Sin City, cold noir, warm 70s,
+bleach-bypass grit, pastel symmetry, sodium-vapor noir, neon night, day-for-night, cross-process,
+split-complementary teal-orange, accented-analogous, double-split, monochromatic, muted vintage,
+autumn dusk, cool clinical, 16mm filmic, Technicolor bright, restrained Deakins-style, natural-light
+Lubezki-style, symbolic Storaro-style, green+magenta Doyle-style, skip-bleach film-out, skip-bleach
+Gotham. (See rows above + `photo-grading` `knowledge.md`.) **Not a measured recipe; not exhaustive.**
