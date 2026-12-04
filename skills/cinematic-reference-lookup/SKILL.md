@@ -104,6 +104,23 @@ Convert the notes into starting values using `references/filmgrab-navigation.md`
 
 **Saved recipe.** Offer a **saveable recipe JSON of derived numbers + provenance only** (no frames/pixels/filenames; copyright); mark ESTIMATED vs OBSERVED; reusable/tweakable.
 
+#### Calibration — numbers aren't guesses (#3)
+
+The cheat sheet can't assume `sat 20` means anything in *your* tool. **Calibrate on the actual grading tool + image**, don't trust invented precision (and the sandbox can't reach film-grab.com; never download frames):
+
+- **Calibration step:** run the tool on a **neutral gray ramp/gradient** and measure what each setting actually does; **verify the tool's hue-angle convention** (e.g. `PHOTO_GRADING` wheel hue is **relative rotation, not absolute**; `photo-grading` `PHOTO_ANALYZE` uses **OKLab hue**; my `PHOTO_HSV` is per-family ±40°; `PHOTO_HSV` vs `PHOTO_GRADING` hue differ — don't copy one into the other). 
+- **Measure on the user's own image + our own output**, not on reference frames. Use `photo-grading inspect/analyze/score` + `PHOTO_OPTIMIZE` (or equivalent); **OBSERVED replaces ESTIMATED**. 
+- Carry my **measured limits** (Step 5); e.g. don't promise `green +65`, shadow-teal ~200°, or muted when measured sat rises; account for contrast-affects-color + no-added-clip.
+
+#### Feedback loop — lookup→estimate→apply→compare→adjust (#4)
+
+Stop guessing. After applying, **measure and reconcile; loop at most twice**. (Done by the grading skill/`photo-grading` or a combined pipeline; this skill's job is to supply a good recipe + honest labels.)
+
+1. Apply (correction-first, then split-toning/per-hue/LUT + optional post). 
+2. **Measure result** on our output: **shadow hue + saturation, highlight hue + saturation, black level + highlight clip + shadow clip, contrast/spread, midtone color, global saturation, skin hue** (and no-neon), via `inspect`/`analyze`/`score`. 
+3. **Compare to recipe + to source**; adjust (but respect honest limits, no added clipping, no sat blowup, can't see). 
+4. **Stop after at most two rounds.** Final values labeled **OBSERVED**; report what changed + what still differs. **ESTIMATED→OBSERVED is explicit.** (My own v1→v4 measured sessions: "stronger" isn't measured-better; can't verify blind.)
+
 ### 6. Come back to the task
 
 Return to what the user originally asked for and continue it. Present a short **Reference summary** first, then proceed:
