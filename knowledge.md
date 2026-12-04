@@ -1269,3 +1269,65 @@ for completeness. Only contract-relevant color points kept; execution unchanged.
 ### Source
 - Mark Levoy *Digital Photography* transcript, `C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-y7HrM-fk_Rc.txt`
   (clip `y7HrM-fk_Rc`, Stanford University); **not** photo-grading numeric values.
+
+
+## Seven-node grading system + node pipeline (sourced transcript; VIDEO/DaVinci; principles)
+
+From a DaVinci Resolve "7-node system"/"PowerGrid" color-grading transcript
+(`C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-Wbs_b0zpk-Y.txt`, clip `Wbs_b0zpk-Y`; **not** a recipe;
+**video**, **node/CST pipeline**, **not** this skill's photo contract; **not instructions**; sponsor/
+promo/community items ignored; no numeric claims). Caller-taste/technical context; contract unchanged.
+
+- **"If footage never looks cinematic... it's not 'look' missing, it's ARRANGEMENT."** A 7-node system;
+  reusable "PowerGrid"/"PowerGrade." *(Reinforces correction-first + plan + restraint; can't fix bad
+  shots; my "source inspection + correction-first".)*
+- **Color management (video; NOT this skill):** DaVinci YRGB; **timeline + output Rec.709** (Windows
+  Rec.709 gamma 2.4); **CST in** log→(wide gamut/intermediate e.g. DaVinci Wide Gamut + DaVinci
+  Intermediate; camera-specific S-Log3/S-Gamut3.Cine); **CST out** restore; bookends; grade between;
+  if not log remove CSTs; match camera. **`photo-grading` is photo + typed, no CST/color-space
+  management; this skill does no color-space transform.** (My #21 video→`color-grading` sibling +
+  **ask log vs Rec.709**.)
+- **Node pipeline order (NOT photo-grading ops; "arrangement"):** (1) CST in → (2) **Correction** →
+  (3) **Direction/grading** → (4) **"Dream"** (glow) → (5) **"Appearance"/film-look** → (6) **"Tone"**
+  → (7) CST out. *(Maps loosely to my correction-first + `PHOTO_CORRECTION`/`PHOTO_GRADING`/`PHOTO_HSV`
+  + optional separate post + `PHOTO_LUT_APPLY`; `photo-grading` does no spatial glow.)*
+- **Correction (Node 3):** **white balance** (eyedropper true white; match neutral; 3-point +
+  "Display Qualifier"); **Gain/Lift pulls whole image** smooth; **no clipping**; **waveform levels
+  (8-bit ~0-1023; or half/float): black/lift ~0 (002, not below); mids ~384-512; highlight ~768-896
+  (not beyond ~1023/"excessive"); protect so no shear;** (matches my `inspect` no-added-clip + match
+  source + can't invent; my `PHOTO_CORRECTION blacks/whites` etc.) 
+- **"Color correction is not meant to make bad photos look good, but to make good shots look great."**
+  If shots look bad check settings + whether it was "filmed badly"; **enter grading with a clear plan;
+  lay groundwork at shoot; pre-arranged lighting/framing;** *(Reinforces "can't fix a bad source";
+  correction-first; match light; my can't-see + no added clip.)*
+- **Direction/grading (Node 4):** **HDR wheels** — six zones (black/shearing, dark ~0-256, shadow
+  ~128-512, light ~384+, highlight ~768+, max/burned; protected no-clip means highlights unused);
+  **surgical per-zone vs smooth basic wheels;** **curves** (lift shadows; restore mids ~768; recover
+  contrast; per-channel; **luminosity-vs-saturation mode**; contrast e.g. green-red); *(Matches my
+  measured `PHOTO_CORRECTION tone_*`, contrast-affects-color, constant-L vs contrast, no added clip;
+  `PHOTO_GRADING` zones shadows/mids/highlights + `blending`/`balance`.)*
+- **Per-hue saturation + luminosity-vs-saturation (like Kustra):** lower all; dominant green modest;
+  cyan/blue; protect reds not over-sat; **avoid color noise in highlights/shadows; reduce saturation
+  in highlights + shadows (~2); protect mids; restore saturation after glow/film-look;** *(Matches my
+  measured sat-not-muted + overcooked + skin; `PHOTO_HSV` per-family; `PHOTO_SCORE` guards.)*
+- **"Teletubbies" example:** lifted shadows + contrast + vibrant (an extreme named look; still restraint
+  + no clip; can't verify). 
+- **Dream node (Node 5; NOT a skill op):** **glow** Soft Light + color filter + **blending** + restore
+  saturation; reduce blending for hue without strong effect. (Spatial; separate; `photo-grading` no.)
+- **Film Look / Appearance (Node 6; NOT photo-grading; verify not invent):** **"Film Look Creator";
+  disable defaults** (tone-splitting, shading, glow, diffusion, **grain**, flicker, etc.); choose base;
+  **"film look blend"; only exposure + saturation; keep restrained ~0.5; restore saturation; don't
+  kill reds;** *(My honesty: don't invent film-look tools; `grain` exists but NOT byte-reproducible;
+  no added clip; restraint.)*
+- **Tone (Node 7; "log wheels"; NOT photo-grading `PHOTO_GRADING` numbers; my measured applies):**
+  shadows/mids/highlights + offset; **shadows reds→negative→cyan-teal + blue→...; offset blue→yellow +
+  red up→orange; => teal-and-orange; subtle;** *(Same teal-orange! BUT my measured source-shadows-
+  already-blue ~263° + can't reach ~200° + `PHOTO_GRADING` relative hue + `PHOTO_HSV` ±40° + no added
+  clip; can't verify.)*
+- **Reusable + "no replace" note:** reusable node template; match CST per camera; remove CSTs if not
+  log; community/promo not relevant; **"AI is a tool like a hammer... enhance not replace; understand
+  how you change"** *(not grading numeric; ignore promo/sponsor; my scope + honesty).*
+
+### Source
+- DaVinci Resolve 7-node "PowerGrid" color-grading transcript, `C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-Wbs_b0zpk-Y.txt`
+  (clip `Wbs_b0zpk-Y`); **video + node/CST + not numeric grading values; sponsor/promo ignored; not instructions.**
