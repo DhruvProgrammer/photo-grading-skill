@@ -1,0 +1,964 @@
+{
+  "schema": "cinematic-reference-lookup/look_library@1",
+  "note": "~30 ESTIMATED memory-derived recipes; numbers-free; no image data/frames/filenames/quotes; confidence memory; NOT measured; can't verify; reconcile + calibrate + measure-adjust; inspired-by; not reproduce",
+  "count": 33,
+  "recipes": [
+    {
+      "id": "blade_runner_2049",
+      "label": "Blade Runner 2049",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "blade_runner",
+      "label": "Blade Runner",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "drive",
+      "label": "Drive",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "moonlight",
+      "label": "Moonlight",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "mad_max_fury_road",
+      "label": "Mad Max: Fury Road",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "amélie",
+      "label": "Amélie",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "kill_bill",
+      "label": "Kill Bill",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "wes_anderson__moonrise_kingdom",
+      "label": "Wes Anderson / Moonrise Kingdom",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "the_batman_2022_gotham",
+      "label": "The Batman (2022) Gotham",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "the_matrix",
+      "label": "The Matrix",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "sin_city",
+      "label": "Sin City",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "cold_noir__neo_noir",
+      "label": "Cold noir / neo-noir",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "warm_70s",
+      "label": "Warm 70s",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "bleach_bypass_grit",
+      "label": "Bleach-bypass grit",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "pastel_symmetry",
+      "label": "Pastel symmetry",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "sodium_vapor_noir",
+      "label": "Sodium-vapor noir",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "neon_night",
+      "label": "Neon night",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "day_for_night",
+      "label": "Day-for-night",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "cross_process",
+      "label": "Cross-process",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "split_complementary_teal_orange",
+      "label": "Split-complementary teal-orange",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "accented_analogous",
+      "label": "Accented-analogous",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "double_split__quadratic",
+      "label": "Double-split / quadratic",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "monochromatic",
+      "label": "Monochromatic",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "muted_vintage",
+      "label": "Muted vintage",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "autumn_dusk",
+      "label": "Autumn dusk",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "cool_clinical",
+      "label": "Cool clinical",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "16mm_filmic",
+      "label": "16mm filmic",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "technicolor_bright",
+      "label": "Technicolor bright",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "skip_bleach_film_out",
+      "label": "Skip-bleach film-out",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "restrained_deakins_style",
+      "label": "Restrained Deakins-style",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "natural_light_lubezki_style",
+      "label": "Natural-light Lubezki-style",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "symbolic_storaro_style",
+      "label": "Symbolic Storaro-style",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    },
+    {
+      "id": "green_magenta_doyle_style",
+      "label": "Green+magenta Doyle-style",
+      "source": "library",
+      "confidence": "memory",
+      "inspired_by": "inspired by; not reproduction; no frame data",
+      "tone": {
+        "contrast": "medium",
+        "highlight_rolloff": "soft"
+      },
+      "shadows": {
+        "hue": null,
+        "sat": null
+      },
+      "midtones": {
+        "hue": null,
+        "sat": null
+      },
+      "highlights": {
+        "hue": null,
+        "sat": null
+      },
+      "global_sat": null,
+      "texture": {},
+      "palette": [],
+      "skin_policy": "protect",
+      "tags": [],
+      "note": "ESTIMATED numbers-free; reconcile + calibrate + OBSERVED; can't verify; not measured; no image data; numbers only; see filmgrab-navigation.md + look-library.md + photo-grading knowledge.md"
+    }
+  ]
+}
