@@ -1125,3 +1125,92 @@ applies typed values; it neither invents a look nor picks one.
 ### Source
 - Juan Luis Garcia movie-poster-design transcript, `C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-_BBJl6LwHlU.txt`
   (clip `_BBJl6LwHlU`); poster-design advice, **not** photo-grading numeric values.
+
+
+## Film color theory / HSB for mood (sourced transcript)
+
+From a short film color-theory transcript (`C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-lINVnA3rVIE.txt`,
+clip `lINVnA3rVIE`; **not** a grading recipe; no numeric values). Caller-taste context; execution
+contract unchanged. (This skill's `PHOTO_HSV` and `PHOTO_CORRECTION` operate on exactly these axes.)
+
+- **HSB = Hue / Saturation / Brightness.** **Hue** = the color; **Saturation** = intensity;
+  **Brightness** = light/dark. With HSB you can build complex schemes simply. (Maps to `PHOTO_HSV`
+  `_hue` / `_saturation` / `_luminance` per family + `PHOTO_CORRECTION`.)
+- **Monochromatic** = mostly one hue; **analogous** = neighboring colors on the wheel; "just fancy
+  ways of saying that." Example **The Matrix** = mostly green ("sickly... digital code" mood).
+- **Bleach bypass** = post-production **desaturation**; "color drained... **cold, rude, gritty**...
+  reminiscent of faded photographs / black-and-white newsreels." (Compare measured restraint vs noir
+  desaturation; note *The Batman* (2022) actually uses film-out, not bleach bypass.)
+- **Brightness per color**, not just overall tone; **Technicolor** = bright vivid; in dark scenes you
+  "almost forget it's shot in color"; contrasting **all-dark vs all-bright** elements.
+- **Mood:** bright = lively/exciting; dark = dramatic; precisely chosen color -> chosen feeling.
+- **"Rules were made to be broken"** / "make your own rules"; **color meaning is learned/cultural,
+  not universal** ("How do you make a violent red... feel like something else?" *Her* red=love; black
+  "bad guys... until it's for Batman"; Wes Anderson saturated pop vs comic films gritty realistic).
+- **Color grading can't make up for a project that lacked a thoughtful color design strategy in
+  pre-production.** (Match my boundary: this skill executes; it can't fix a bad source.)
+
+## Color harmonies + grading practice (sourced transcript)
+
+From a long photography/color-harmony webinar (Joanna Kustra; `C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-mC8ol2-V7Ck.txt`,
+clip `mC8ol2-V7Ck`; **not** a recipe; speaker stresses intuition + a calibrated screen; no hard
+numbers; proportions are guides, "art is not science... rules made to break"). Caller-taste context;
+execution contract unchanged.
+
+### Color harmonies (combinations that "work together", affect emotion, catch eye, draw focus)
+- **Monochromatic:** tones/shades/tints of one hue; cohesive; common in cinematography.
+- **Analogous:** adjacent colors; relaxed, "family"; good for emotion, low distraction.
+- **Analogous complementary / accented analogous:** adjacent set + one **opposite accent**; warm accent
+  on cool palette or vice versa. (**split toning / accent** in grading.)
+- **Complementary:** two opposite colors; **high contrast**, vibrant at full saturation; **must be
+  managed well, "not too jarring"**. **"one of the most popular in cinematography... **teal and
+  orange**"** (also pink + yellowish-green; deep red + cool greens); pairs are movable around the
+  wheel; reduced saturation keeps it gentle.
+- **Split complementary:** base + the **two colors adjacent to its complement**; same contrast,
+  **less tension**; **"often a good choice for beginners... difficult to mess up."**
+- **Triadic:** three evenly spaced; **vibrant even when pale/unsaturated**; "less is better."
+- **Double split complementary / quadratic / tetrad:** two complementary pairs (X); more contrast,
+  still harmonious; common in fashion; **purple-in-shadows** + orange-skin + blue + green examples.
+- **Dyad / dyadic:** two close colors separated by one or two hues; nature-y; green+orange, orange+
+  warm-green, pink+blue; **subtle**.
+- **No good/bad harmonies**; **start with fewer colors** ("the less is better"); practice.
+
+### Hue alone isn't color; weight; dominance; proportion
+- **Same hue can read as different colors** (three identical-hue rectangles; identical hue, different
+  appearance). **Harmony doesn't need full saturation**; **a small tint in black or white** can make
+  harmony. Check actual sampled colors vs. eye.
+- **Optical weight** = **size + saturation + brightness**. **Dominant color**; avoid "everything
+  saturated" (blue sky + green grass + model clash); balance (bigger area -> tone down or darken/
+  desaturate; 50/50; proportions).
+- **Suggested proportions** (not laws): dyad/complementary **70/25**; analogous/split-complementary/
+  triadic **50/25/25**; analogous-complementary/double-complementary **40/20(/20/20)**; **you may
+  break rules deliberately** (saturate both sides; add accent).
+- **Hue in shadows and blacks.** Add hue to blacks/whites to support harmony ("you don't need a
+  visible object"); examples **purple shade only in blacks**, **purple in shadows**, **purple tinted
+  blacks**. **"all whites and blacks are the perfect place to add any hue."** Cited photographers
+  Stephen Klein: shadows/blacks/whites have a tinge; **"never pure black, never pure white."**
+  *Honest tension with measured findings in this skill:* my `inspect`/`analyze` show added split-tint
+  in crushed shadows can be invisible / shadow-clipped; keep tint in **non-clipped** shadows and
+  measure. (This differs from my earlier Gotham/noir measured shadow-clip tradeoffs; both honest.)
+
+### Color correction vs grading; practical grading notes
+- **Color correction** = white/black levels, exposure, contrast, **white balance**, accurate colors,
+  series **consistency**. **Color grading** = **creative mood/atmosphere/emotion**; subtle or
+  extreme. (Matches this skill's split + SKILL.md boundary.)
+- Per-hue tweaking to fit harmony; **split toning** (highlights + shadows separately; warm/cool);
+  **push greens toward teal-cyan vs orange for teal-orange; add complementary accents;** match a
+  **dominant color**; build from raw when possible; recover highlights.
+- **"Contrast changes also affect colors"**; if you don't want color change, **use luminosity mode**
+  (this skill's `PHOTO_CORRECTION contrast` + LUT are not guaranteed color-preserving; my OKLab
+  split LUTs are **constant-lightness** but contrast/levels ops still shift color; measure). Re-apply
+  per-hue after contrast. **Contrast can imply sharpness** (not real detail); on low-res, protect
+  texture (no added clipping/artifacts) — matches my low-res teal-orange measured caution.
+- **Vignette/dodge-burn to de-emphasize edges and draw focus**; **not a photo-grading skill op**;
+  here = separate deterministic post-pass (my vignette/gradient); contrast/negative space alternative.
+- **Calibrated monitor + before/after + step back** (not grading per se); **personal style**;
+  **"match light, not only color."** 
+
+### Source
+- Joanna Kustra color-harmony webinar transcript, `C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-mC8ol2-V7Ck.txt`
+  (clip `mC8ol2-V7Ck`, BenQ/Park Cameras); **not** photo-grading numeric values.
+- Film color-theory transcript, `C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-lINVnA3rVIE.txt` (clip `lINVnA3rVIE`).
