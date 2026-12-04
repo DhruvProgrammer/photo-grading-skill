@@ -144,6 +144,25 @@ Next: <the action you are now taking, e.g. running photo-grading plan/run>
 
 If the user is working with `photo-grading-skill`, put the proposed values into a `PHOTO_GRADING` operation and run `plan` before `run`.
 
+## Look choices + intensity; reliability
+
+### Look direction + intensity options (#5)
+
+"Cinematic" means different things. **Don't silently pick.** 
+
+- **Offer 2-3 look directions as choices** (e.g. cold neo-noir, warm 70s, bleach-bypass grit, pastel symmetry, sodium-vapor noir…) tied to references. 
+- **Output 3 intensity versions — subtle / medium / bold** — so the user compares instead of trusting one guess. (In `photo-grading`, can output `PHOTO_LUT_APPLY strength` / `PHOTO_OPTIMIZE` + `PHOTO_GRADING blending`.) 
+- **Can't verify blind + can't claim measured better without measuring** (Step 5 loop); these are **ESTIMATED** starting points; user's taste + #6/#7 decide.
+
+### Reliability + fallbacks
+
+- **Capability check (#6):** don't assume image viewing. If you **can't actually see** page images/frames (or palettes), say so, use **metadata + film knowledge**, label **lower confidence**; never fabricate what you saw. (Already partly in Step 3; explicit.) 
+- **Confidence tiers, not just ESTIMATED (#7):** label each number one of **(a) viewed frames + palette**, **(b) metadata only**, **(c) from memory / film knowledge**; note site coverage. 
+- **Movies In Color stale:** mostly 2014–2017; expect missing for recent films; **not a failure**; **Film-Grab alone valid**. 
+- **Site down / no match:** try the other; if both fail, **one line**, fall back to own knowledge, **lower confidence**, continue. (existing) 
+- **Tiered detour (#10):** not every "cinematic" request needs research. **tier 0** answer from knowledge + offer lookup; **tier 1** one film, one site; **tier 2** full workflow (2 films/5 frames/2 palettes). 
+- **Free offline `.cube` LUT (#19):** numbers-only reusable LUT via `photo-grading`; not this step; no frame/pixel copying. 
+
 ## Rules and etiquette
 
 - **Copyright.** Film-Grab stills and the stills behind Movies In Color palettes are copyrighted film frames, shown there under fair dealing or similar educational use. Use them to study a look only. The Movies In Color palettes are also the site author's creative work, so do not copy palette images.
