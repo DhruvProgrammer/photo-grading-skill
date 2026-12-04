@@ -154,6 +154,12 @@ If the user is working with `photo-grading-skill`, put the proposed values into 
 - **Output 3 intensity versions — subtle / medium / bold** — so the user compares instead of trusting one guess. (In `photo-grading`, can output `PHOTO_LUT_APPLY strength` / `PHOTO_OPTIMIZE` + `PHOTO_GRADING blending`.) 
 - **Can't verify blind + can't claim measured better without measuring** (Step 5 loop); these are **ESTIMATED** starting points; user's taste + #6/#7 decide.
 
+### Guardrails
+
+- **Skin-tone check (#16):** after grading, **measure skin hue + keep in a sane band** unless the reference deliberately breaks it (`photo-grading` `PHOTO_SCORE` has **skin-hue guard**; `PHOTO_ANALYZE` skin-band; match light; can't see). 
+- **Overcooking check (#17):** if **saturation spread / shadow tint / contrast** exceed limits, **auto-reduce**; **no added clipping + no neon + no saturation blowup + no shadow-teal promise**; `PHOTO_SCORE` **overcooked guard**; `PHOTO_OPTIMIZE` never returns worse; restraint; "less is better." 
+- **Before/after (#18):** **side-by-side** output **original + our graded result** (not reference frames); `photo-grading`; can't hide.
+
 ### Reliability + fallbacks
 
 - **Capability check (#6):** don't assume image viewing. If you **can't actually see** page images/frames (or palettes), say so, use **metadata + film knowledge**, label **lower confidence**; never fabricate what you saw. (Already partly in Step 3; explicit.) 
