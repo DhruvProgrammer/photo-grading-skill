@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cinematic-reference-lookup/image_report@1",
+  "title": "image_report",
+  "type": "object",
+  "required": ["meta", "tone", "cast", "shadows", "midtones", "highlights", "global", "confidence"],
+  "additionalProperties": true,
+  "properties": {
+    "schema": {"type": "string"},
+    "meta": {
+      "type": "object",
+      "properties": {
+        "width": {"type": "integer"}, "height": {"type": "integer"}, "mode": {"type": "string"},
+        "max_side": {"type": "integer"}, "exif": {"type": "object"}
+      }
+    },
+    "tone": {
+      "type": "object",
+      "properties": {
+        "p1": {"type": "number"}, "p5": {"type": "number"}, "p50": {"type": "number"},
+        "p95": {"type": "number"}, "p99": {"type": "number"}, "contrast_ratio": {"type": "number"},
+        "clip_black_pct": {"type": "number", "minimum": 0}, "clip_white_pct": {"type": "number", "minimum": 0}
+      }
+    },
+    "cast": {
+      "type": "object",
+      "properties": {
+        "mid_r": {"type": "number"}, "mid_g": {"type": "number"}, "mid_b": {"type": "number"},
+        "kelvin_shift_est": {"type": "number"}, "label": {"enum": ["warm", "cool", "green", "magenta", "neutral"]}
+      }
+    },
+    "shadows": {"$ref": "#/$defs/zone"}, "midtones": {"$ref": "#/$defs/zone"}, "highlights": {"$ref": "#/$defs/zone"},
+    "global": {"type": "object", "properties": {"mean_sat": {"type": "number"}, "sat_spread": {"type": "number"}}},
+    "dominant_colors": {"type": "array", "items": {"type": "object"}},
+    "hue_hist_36": {"type": "array", "items": {"type": "number"}},
+    "content": {"type": "object"}, "texture": {"type": "object"},
+    "confidence": {"enum": ["measured", "estimated", "viewed", "metadata_only", "memory"]}
+  },
+  "$defs": {
+    "zone": {
+      "type": "object",
+      "properties": {
+        "hue": {"type": ["number", "null"], "minimum": 0, "maximum": 360},
+        "sat": {"type": "number", "minimum": 0, "maximum": 100},
+        "luma_mean": {"type": "number"}, "n": {"type": "integer"}
+      }
+    }
+  }
+}
