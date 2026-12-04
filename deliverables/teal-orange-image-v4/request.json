@@ -1,0 +1,59 @@
+{
+  "schema": "photo-grading/request@1",
+  "project": {
+    "project_id": "teal-orange-v4",
+    "options": {
+      "overwrite": true
+    },
+    "source": {
+      "source_id": "source.png",
+      "path": "source.png"
+    },
+    "operations": [
+      {
+        "op_id": "corr",
+        "type": "PHOTO_CORRECTION",
+        "input": "source",
+        "parameters": {
+          "exposure": 0.0,
+          "contrast": 6,
+          "highlights": -12,
+          "shadows": 3,
+          "blacks": 0,
+          "whites": 0,
+          "white_balance_temperature": 6500,
+          "white_balance_tint": 0,
+          "saturation": 0,
+          "vibrance": 0
+        }
+      },
+      {
+        "op_id": "hsv",
+        "type": "PHOTO_HSV",
+        "input": "op:corr",
+        "parameters": {
+          "green_hue": 40,
+          "cyan_hue": 40,
+          "yellow_hue": -30
+        }
+      },
+      {
+        "op_id": "to",
+        "type": "PHOTO_LUT_APPLY",
+        "input": "op:hsv",
+        "parameters": {
+          "lut_path": "teal_orange.cube",
+          "strength": 1.0
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "output_id": "png",
+        "operation": "op:to",
+        "path": "image_teal_orange_base.png",
+        "format": "png"
+      }
+    ]
+  }
+}
