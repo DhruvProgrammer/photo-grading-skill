@@ -31,6 +31,17 @@ Skip it if the user already gave explicit values or a LUT, or only wants a techn
 
 Follow these steps in order. Keep the whole detour short: **at most 2 films, 5 frames and 2 palette posts total.**
 
+### 0. Inspect the source first (the user's actual image)
+
+**The reference is not a blank canvas.** Before matching a look, inspect the user's real photo and note it; the same teal-and-orange recipe lands differently on a warm sunset, a blue-cast night, or an underexposed indoor shot. Note:
+
+- **White-balance cast** (warm/cool/green/magenta), **exposure**, **black point / white point**, **clipping**; 
+- **Skin** present? **Day / night / interior**; **dominant hues already present**; **scene lighting** ("match light, not only color"); 
+- **Low resolution / noise / compression** (protect texture; no added sharpening/clipping); 
+- **What can't be seen** (can't-see honesty; don't assume).
+
+**Correction before grading.** Neutralize the cast, set exposure + black/white point first (e.g. `photo-grading` `PHOTO_CORRECTION`/`WHITE_BALANCE`, measured `inspect`/`analyze`), **then** apply the look. (Currently this skill only mentions correction for black-and-white; this applies always.) **Reconcile** reference vs. source: adjust recipe to *this* image's cast/exposure/lighting/skin. If a measuring tool (`photo-grading inspect/analyze/score`) is available, **measure the source**; this skill itself does not grade or measure the user's image (see *Scope*). If images can't actually be viewed, say so + lower confidence (see *Reliability*).
+
 ### 1. Turn the request into a search target
 
 Pick the most specific handle available, in this order: named film, then cinematographer, then director, then genre plus era plus mood. If the user's words are only a mood ("cold, lonely, night"), choose 1-2 films you know fit and say so in the final summary.
