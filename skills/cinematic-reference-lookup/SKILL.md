@@ -19,6 +19,23 @@ Historical note: the user's "apply + verify" requests are honored by chaining th
 
 **Three explicit phases (restructured #23), run in order; tag output with `phase`:** **`phase: "lookup"`** (steps below 1-3 + Step 0) → **`phase: "translate"`** (step 4-5; recipe + ESTIMATED/OBSERVED + provenance) → **`phase: "apply_verify"`** (handoff; see `references/apply-and-verify.md`; **not this skill's grading**; `photo-grading`; `video→color-grading`). **Not three separate discoverable skills** — phases inside one `cinematic-reference-lookup`, with apply+verify delegated; honest (a separate `apply+verify` skill would need `photo-grading` and break this skill's trigger + scope).
 
+### v2 measurement-driven pipeline (works even with NO vision; `photo-grading` v2 roadmap, implemented honestly)
+
+**"Measure, don't eyeball." Correct first, grade second. Close the loop (max 2). Free/local. User decides. No vision required.** Bundled `scripts/` (NumPy+Pillow only; **no new deps**; no OpenCV/scikit-learn; `photo-grading` for apply/verify + `.cube`; no paid services). Honest: can't verify blind; no measured-numeric guarantees; my measured limits above. 
+
+**Flow (Phase 8):**
+- **Step 0** inspect source: `scripts/analyze_image.py IMAGE [--out report.json] [--max-side 1600]` → `schemas/image_report.schema.json` (cast, exposure, scene, skin, B&W, texture, dominant, OKLab/hue; note EXIF; **never download frames; source unmutated**). 
+- **Step 1** choose look (**2-3 tappable** if vague). 
+- **Step 2** recipe by tier **tier0** library `references/look_library.json` + `references/look-library.md`; **tier1** Film-Grab metadata (+Movies palette if any); **tier2** user reference `scripts/match_reference.py` (measured + Reinhard Lab transfer + skin protect; numbers only). `references/stock_and_camera_traits.md`, `references/cinematographer_tendencies.md`, `references/era_genre_priors.md`, `references/filmgrab-navigation.md`. Schema `schemas/look_recipe.schema.json`; **confidence** measured/viewed/metadata_only/memory; inspired-by. 
+- **Step 3** correction-first (cast, exposure, blacks/whites; measured; no added clip; can't fix bad source). 
+- **Step 4** grade: `scripts/compare_reports.py current.json recipe.json` → delta + correction + **3 intensities subtle/medium/bold** (cap sat; `PHOTO_GRADING`; B&W route; skip null-hue). **Calibration** `scripts/calibrate_tool.py` (honest; `references/tool_response.json`; `params_for_target`; can't verify; **on pure gray `PHOTO_GRADING` outputs sat 0/null!**). 
+- **Step 5** verify: `scripts/guardrails.py` + `photo-grading inspect/analyze/score/PHOTO_OPTIMIZE/PHOTO_SCORE`; `PHOTO_CORRECTION`→`PHOTO_GRADING` plan→run; re-measure; **adjust residual; max 2 rounds; OBSERVED; honest remaining; skin ≤8 unless break; no new clip >1%; sat caps; grain-on-noisy; on flag reduce intensity.** 
+- **Step 6** present before/after (original + graded, not reference frames); values OBSERVED/ESTIMATED + confidence + links. 
+- **Step 7** exports: `scripts/make_lut.py` **`.cube` 33³ (LUT_3D_SIZE 33, 35937, 0-1; honest not 3°/3pt; `photo-grading PHOTO_OPTIMIZE` measured path)**; Resolve lift/gamma/gain; Lightroom; ffmpeg/CSS (**informational; `photo-grading` rejects filter injection**); saved recipe JSON. 
+
+**Capability check** (no vision): measurement-only; never claim viewed. **No-trigger** explicit values etc. **`evals/evals.json`** (12 cases + honesty + copyright lint). 
+
+
 ## When to trigger
 
 Trigger if any of these is true:
