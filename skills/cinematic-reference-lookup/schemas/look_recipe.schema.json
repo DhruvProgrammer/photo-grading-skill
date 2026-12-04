@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cinematic-reference-lookup/look_recipe@1",
+  "title": "look_recipe",
+  "type": "object",
+  "required": ["id", "label", "source", "confidence", "shadows", "midtones", "highlights"],
+  "additionalProperties": true,
+  "properties": {
+    "id": {"type": "string"}, "label": {"type": "string"},
+    "source": {"enum": ["library", "reference_image", "filmgrab_metadata", "memory"]},
+    "confidence": {"enum": ["measured", "viewed", "metadata_only", "memory", "estimated"]},
+    "inspired_by": {"type": "string", "description": "free text, no frame data"},
+    "tone": {"type": "object", "properties": {"black_level": {"type": "number"}, "white_level": {"type": "number"}, "contrast": {"type": ["string", "number"]}, "highlight_rolloff": {"type": "string"}}},
+    "shadows": {"$ref": "#/$defs/tint"}, "midtones": {"$ref": "#/$defs/tint"}, "highlights": {"$ref": "#/$defs/tint"},
+    "global_sat": {"type": "number", "minimum": -100, "maximum": 100},
+    "blending": {"type": "number", "minimum": 0, "maximum": 100}, "balance": {"type": "number", "minimum": -100, "maximum": 100},
+    "texture": {"type": "object"}, "palette": {"type": "array", "items": {"type": "object"}},
+    "skin_policy": {"enum": ["protect", "break"]}, "tags": {"type": "array", "items": {"type": "string"}},
+    "is_bw": {"type": "boolean"},
+    "note": {"type": "string", "description": "no image data / no frame filenames / numbers only; ESTIMATED unless measured"}
+  },
+  "$defs": {
+    "tint": {"type": "object", "properties": {"hue": {"type": ["number", "null"], "minimum": 0, "maximum": 360}, "sat": {"type": ["number", "null"], "minimum": 0, "maximum": 100}, "luma_mean": {"type": "number"}}}
+  }
+}
