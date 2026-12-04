@@ -169,6 +169,16 @@ If the user is working with `photo-grading-skill`, put the proposed values into 
 - **Tiered detour (#10):** not every "cinematic" request needs research. **tier 0** answer from knowledge + offer lookup; **tier 1** one film, one site; **tier 2** full workflow (2 films/5 frames/2 palettes). 
 - **Free offline `.cube` LUT (#19):** numbers-only reusable LUT via `photo-grading`; not this step; no frame/pixel copying. 
 
+### Output adapters (#19) + saved recipe (#20) + photo/video (#21)
+
+- **Native `PHOTO_GRADING`.** 
+- **Free offline `.cube` LUT:** numbers-only, reusable Resolve/Premiere/Lightroom/phone; **no copyright**; via `photo-grading` `PHOTO_OPTIMIZE --out`/`PHOTO_LUT_APPLY` + custom constant-L generators; **not this reference step**; no frame/pixel. **`.cube` can't do spatial grain/vignette/halation.** 
+- **Resolve:** lift/gamma/gain or printer lights; (recipe note; not applied here). 
+- **Lightroom:** color-grading panel values (not applied here). 
+- **ffmpeg filter string / CSS filter:** for video/web use; **informational only — `photo-grading` rejects commands/argv/filter-strings; this skill applies nothing.** 
+- **Saved recipe (#20):** JSON of **derived numbers + provenance only**; ESTIMATED vs OBSERVED; reuse/tweak; **no frames/pixels/filenames**. 
+- **Photo vs video (#21):** this skill + `photo-grading` are **photo**. A **video** request → **ask log vs Rec.709** (and camera profile) + produce a **`.cube` LUT**; **handoff to `color-grading`** (the video sibling skill), not `photo-grading`. 
+
 ## Rules and etiquette
 
 - **Copyright.** Film-Grab stills and the stills behind Movies In Color palettes are copyrighted film frames, shown there under fair dealing or similar educational use. Use them to study a look only. The Movies In Color palettes are also the site author's creative work, so do not copy palette images.
