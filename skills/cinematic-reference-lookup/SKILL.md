@@ -7,6 +7,16 @@ description: Look up real cinematic reference on two sites, Film-Grab (film-grab
 
 Goal: when a look is described in words, **go to the reference sites, study real frames and palettes, extract a concrete look recipe, then come back and continue the user's task.** This skill only gathers and interprets reference. It never replaces the user's creative choice and it never stores or redistributes the frames.
 
+## Scope: which job (and which skill)
+
+This skill is **`lookup` + `translate to a recipe`. It is NOT `apply` or `verify`.** Three jobs, kept separate:
+
+1. **`lookup`** (this skill): find real reference frames/palettes and record what they show. 
+2. **`translate to recipe`** (this skill): turn observations into **ESTIMATED** starting values (or a saved recipe JSON); never numeric precision it can't substantiate; caller decides. 
+3. **`apply` + `verify`** (**not this skill**): grade the user's actual image and **measure OBSERVED** output, reconcile against the recipe, adjust, and apply guards. That belongs to the grading skill **`photo-grading`** (`PHOTO_CORRECTION`, `PHOTO_GRADING`, `PHOTO_HSV`, `PHOTO_LUT_APPLY`, `inspect`, `analyze`, `score`, `PHOTO_OPTIMIZE`; and its `knowledge.md`). This skill **hands off**; it does not grade the user's image, does no compositing, no vignette/grain spatial pass, and no `.cube` itself unless explicitly combined with `photo-grading`. (Sub-steps inside this skill are still short.)
+
+Historical note: the user's "apply + verify" requests are honored by chaining this skill into `photo-grading`, not by overloading this skill.
+
 ## When to trigger
 
 Trigger if any of these is true:
