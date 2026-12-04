@@ -77,11 +77,12 @@ For each frame you view, note in plain words:
 
 | Aspect | What to note |
 | --- | --- |
-| Shadows | tint direction (teal, green, blue, warm brown, neutral), how deep and how lifted the blacks are |
-| Midtones | skin tone treatment, overall saturation (muted / natural / rich) |
-| Highlights | tint (warm, cool, neutral), how bright and how soft the rolloff is |
-| Contrast | flat, medium, punchy |
-| Texture | grain level, softness, halation or bloom |
+| Shadows | tint direction (teal, green, blue, warm brown, neutral), how deep and how lifted the blacks are, **black lift** |
+| Midtones | skin tone treatment, overall saturation (muted / natural / rich), **midtone color/tint**, where mids sit |
+| Highlights | tint (warm, cool, neutral), how bright and how soft the rolloff is, **highlight rolloff**, no clipping |
+| Contrast | flat, medium, punchy, **contrast shape + any curve notes** (S-curve, lifted/dropped black point, white rolloff) |
+| Saturation | **global saturation** + per-hue discipline (muted vs rich), harmony; proportions; dominant |
+| Texture | grain level, softness, **halation or bloom** |
 | Palette | 2-3 dominant colors and whether they are complementary (cross-check against a Movies In Color palette if you have one) |
 
 ### 5. Translate into grading values
@@ -92,6 +93,16 @@ Convert the notes into starting values using `references/filmgrab-navigation.md`
 - Prefer the lower end of a range. Overcooked grades date fast and a gentle grade is easy to push further.
 - Keep skin tones natural unless the reference clearly breaks that rule.
 - If a grading tool with an `analyze` or measurement command is available, run it on your own graded output and compare to what you observed. Measured values replace estimates and are then labelled OBSERVED.
+
+**Richer recipe (don't drop what Step 4 saw).** Not just split-toning. Output *all* of these when observable, still **ESTIMATED** + sourced + reconciled with the *source* (Step 0):
+
+- `PHOTO_CORRECTION` (correction-first + grade): WB temp/tint, exposure, **contrast + `tone_*` curve notes**, highlights/shadows, **blacks**, **whites**, **black lift**, **highlight rolloff**, **global `saturation` + `vibrance`**, **midtone color**, per-hue (`PHOTO_HSV`), `clarity`/`sharpness`, `grain`.
+- `PHOTO_GRADING` split-toning: `shadows_hue/shadows_saturation`, `midtones_*`, `highlights_hue/highlights_saturation`, `global_*`, `blending`, `balance`. (Harmony + proportions + disciplined saturation + `PHOTO_HSV`/LUT…)
+- **Texture notes:** `grain`, `halation`/`bloom`, softness. 
+
+**Optional step: apply what the grading tool can't do.** `PHOTO_GRADING`/`PHOTO_CORRECTION`/`PHOTO_HSV`/`PHOTO_LUT_APPLY` don't do **grain, halation/bloom, spatial vignette, arbitrary curves** as first-class ops; if those are wanted, note a **separate deterministic post-processing step** (not this skill; `photo-grading` no spatial/filter injection). **Honest measured limits:** `PHOTO_HSV` hue capped ±40°; wheels rotate relatively (can't force greens→teal); constant-lightness LUTs preserve L but contrast ops aren't color-preserving; contrast affects color; **contrast≠sharpness**; **grain `PHOTO_CORRECTION grain` exists but is NOT byte-reproducible in `photo-grading` (unseeded ffmpeg noise)**; no added clipping goal; can't verify blind. **`.cube` LUT export** is `photo-grading` `PHOTO_OPTIMIZE`/`PHOTO_LUT_APPLY`, not this reference step.
+
+**Saved recipe.** Offer a **saveable recipe JSON of derived numbers + provenance only** (no frames/pixels/filenames; copyright); mark ESTIMATED vs OBSERVED; reusable/tweakable.
 
 ### 6. Come back to the task
 
