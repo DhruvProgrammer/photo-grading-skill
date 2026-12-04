@@ -1092,3 +1092,36 @@ are specific to this skill.
 - Pro Color Grading Playbook (Cullen Kelly, Walter Volpatto, Charles Haine; paraphrased) — working
   method: broad before narrow, overshoot then retreat, eyes first/scopes second, separation before
   saturation.
+
+
+## Teal-orange / complementary palettes (movie-poster context, sourced)
+
+From a movie-poster-design transcript (Juan Luis Garcia; `C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-_BBJl6LwHlU.txt`,
+added as context; **not** a grading recipe). It informs caller *taste*; it does not change this
+skill's contract, and it gives **no numeric hue/saturation values**. The execution engine still only
+applies typed values; it neither invents a look nor picks one.
+
+- **Complementary palette / teal-orange.** "Color theory trope... **complementary color palette**... opposite
+  ends of the color wheel... a contrasting effect... shows two different worlds"; popular genre signal;
+  cited examples **Blade Runner 2049**, **The Bourne Identity**, **Spider-Man**. Teal + orange is the
+  canonical complementary split (see "classic cinematic look is teal shadows + orange highlights" in
+  `SKILL.md` and split-toning guidance above). Opposite colors give contrast and readability without
+  being fully saturated.
+- **Muted, not saturated.** On recent Spider-Man teal-orange the speaker notes it "isn't so saturated...
+  **more muted. Not so saturated**." Prefer disciplined saturation; contrast/legibility does the work.
+- **Contrast for legibility; protect the focal point.** Contrast between subject and background keeps
+  detail readable; hotspots are tamed with soft tonal gradients, not crushing; avoid amplifying
+  artifacts. On low-resolution or noisy sources, resist added clarity/micro-contrast/sharpening and
+  avoid added clipping; protect bark/texture/shadow separation.
+- **Compositional color aids (not grading ops).** **Leading lines**, **negative space**, **faces/eyes**
+  drawing the eye, and contrast to a focal point. This skill does no compositing, spatial/vignette
+  filtering, or layout; a separate deterministic post-pass would be needed for any of those, and they
+  are outside the photo-grading contract.
+- **Atmosphere / cinematic tension.** Strong blacks + light falling into darkness + complementary
+  color builds mood (e.g. "Funny Games" / black-poster discussion), but balance against keeping
+  shadow texture; don't crush blacks past detail loss. Matches the honest OBSERVED shadow-clip
+  tradeoffs measured by `inspect` / `analyze`.
+
+### Source
+- Juan Luis Garcia movie-poster-design transcript, `C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-_BBJl6LwHlU.txt`
+  (clip `_BBJl6LwHlU`); poster-design advice, **not** photo-grading numeric values.
