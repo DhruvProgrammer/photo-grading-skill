@@ -17,6 +17,8 @@ This skill is **`lookup` + `translate to a recipe`. It is NOT `apply` or `verify
 
 Historical note: the user's "apply + verify" requests are honored by chaining this skill into `photo-grading`, not by overloading this skill.
 
+**Three explicit phases (restructured #23), run in order; tag output with `phase`:** **`phase: "lookup"`** (steps below 1-3 + Step 0) → **`phase: "translate"`** (step 4-5; recipe + ESTIMATED/OBSERVED + provenance) → **`phase: "apply_verify"`** (handoff; see `references/apply-and-verify.md`; **not this skill's grading**; `photo-grading`; `video→color-grading`). **Not three separate discoverable skills** — phases inside one `cinematic-reference-lookup`, with apply+verify delegated; honest (a separate `apply+verify` skill would need `photo-grading` and break this skill's trigger + scope).
+
 ## When to trigger
 
 Trigger if any of these is true:
