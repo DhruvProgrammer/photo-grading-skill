@@ -1214,3 +1214,58 @@ execution contract unchanged.
 - Joanna Kustra color-harmony webinar transcript, `C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-mC8ol2-V7Ck.txt`
   (clip `mC8ol2-V7Ck`, BenQ/Park Cameras); **not** photo-grading numeric values.
 - Film color-theory transcript, `C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-lINVnA3rVIE.txt` (clip `lINVnA3rVIE`).
+
+
+## Applying color theory in grading (sourced transcript, Denver Riddle)
+
+From a color-theory-for-grading transcript (`C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-cknhGDJQNYQ.txt`,
+clip `cknhGDJQNYQ`; **not** a recipe; no numeric values). Caller-taste context; contract unchanged.
+
+- **Color grading isn't just pretty or slapping on a LUT:** **color design / scheme on the color wheel**
+  can **convey emotion + give story context**; intentional color in art direction + grade.
+- **Art direction + DP + grade work together**; grade can **enhance or take further** art-direction
+  ideas; can **change colors or come up with different color designs.** (Match this skill's boundary:
+  caller decides; this executes.)
+- **Color schemes:** **monochromatic** (single hue; e.g. Kill Bill); **analogous** (neighbors; e.g.
+  Wes Anderson *Moonrise Kingdom*); **complementary** (opposite; *"most famous instance... **teal and
+  orange** in hundreds of film"*); **split complementary**; **three-way split**; **four-way split**;
+  **hexadic** (6); "and the list goes on." Suggest **study real films** to identify schemes.
+- **Two ways to affect color design:** (a) **push colors into tonal range using color wheels**; or
+  (b) **alter/enhance art direction with secondary / isolated correction**. (Maps to `PHOTO_GRADING`
+  wheels vs `PHOTO_HSV` + `PHOTO_LUT_APPLY`.)
+- **Per-hue isolation to construct schemes** (examples): **analogous magenta + blue**; **complementary
+  red + cyan**; **Sin City monochromatic orange** (turn reds→orange + desat others); **complementary
+  yellow + blue**; **red + cyan**; you can **target each hue, widen hue selections, add points, refine;
+  use Hue-vs-Sat to reduce saturation;** check on **vectorscope** before/after. 
+- **Tools (not this skill's ops):** HSL Vector Tool / direct on-image grading; **Hue vs Hue** curve;
+  **Hue vs Sat** curve; vectorscope. **This skill** uses typed `PHOTO_GRADING`, `PHOTO_HSV`,
+  `PHOTO_CORRECTION`, `PHOTO_LUT_APPLY`, constant-L LUTs; no direct-drag on image, no vectorscope op.
+  *(My `PHOTO_HSV` hue is capped ±40°/−100..100; my earlier measured limits still apply: can't force
+  source-green→teal past op limits; shadows already blue; can't reach ~200° teal in additive
+  constant-L; contrast affects color; can't verify blind.)*
+
+### Source
+- Denver Riddle color-theory-for-grading transcript, `C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-cknhGDJQNYQ.txt`
+  (clip `cknhGDJQNYQ`); **not** photo-grading numeric values.
+
+## Digital photography fundamentals (mostly NOT grading; sourced transcript)
+
+From a *Digital Photography* lecture (Mark Levoy, Stanford/Google; `C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-y7HrM-fk_Rc.txt`,
+clip `y7HrM-fk_Rc`; **not** a grading recipe). **Mostly optics/exposure, NOT color grading**; recorded
+for completeness. Only contract-relevant color points kept; execution unchanged.
+
+- **Color theory intro:** which primaries are "correct"; **RGB** (additive; displays + camera filters
+  R/G/B) vs **CMYK** (subtractive print inks cyan/magenta/yellow + black) vs kindergarten
+  red/blue/yellow; "the secret behind" different sets. 
+- **Color saturation** (pixels filled; in-camera saturation limit; motion blur vs color; see exposure);
+  **color reproduction / color space / "why aren't Android systems color-controlled"**; accurate color +
+  calibration prerequisite. (Reinforces my `inspect`/`analyze` + calibrated-screen note; this skill
+  does no ICC/profile management.)
+- **NOT grading / not needed for this skill:** linear perspective, natural vs linear, vanishing point,
+  dolly zoom; **exposure = radiation × time**; aperture/F-number; shutter (mechanical/focal-plane/
+  rolling electronic; motion blur); ISO/gain + noise (shot/dark-current); sensor + pixel saturation;
+  focal length vs field of view; EXIF; camera selection. No numeric grading values.
+
+### Source
+- Mark Levoy *Digital Photography* transcript, `C:\Users\MR.PC\Desktop\GTAVI-clips\transcript-y7HrM-fk_Rc.txt`
+  (clip `y7HrM-fk_Rc`, Stanford University); **not** photo-grading numeric values.
