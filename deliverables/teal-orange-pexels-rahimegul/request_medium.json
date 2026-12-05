@@ -1,0 +1,49 @@
+{
+  "schema": "photo-grading/request@1",
+  "project": {
+    "project_id": "to-pexels-rahimegul",
+    "options": {
+      "overwrite": true
+    },
+    "source": {
+      "source_id": "source.jpg",
+      "path": "source.jpg"
+    },
+    "operations": [
+      {
+        "op_id": "corr",
+        "type": "PHOTO_CORRECTION",
+        "input": "source",
+        "parameters": {
+          "exposure": 0.0,
+          "contrast": 4,
+          "highlights": -10,
+          "shadows": 2,
+          "blacks": 0,
+          "whites": -4,
+          "white_balance_temperature": 6500,
+          "white_balance_tint": 0,
+          "saturation": 0,
+          "vibrance": 0
+        }
+      },
+      {
+        "op_id": "to",
+        "type": "PHOTO_LUT_APPLY",
+        "input": "op:corr",
+        "parameters": {
+          "lut_path": "teal_orange.cube",
+          "strength": 0.75
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "output_id": "png",
+        "operation": "op:to",
+        "path": "medium.png",
+        "format": "png"
+      }
+    ]
+  }
+}
