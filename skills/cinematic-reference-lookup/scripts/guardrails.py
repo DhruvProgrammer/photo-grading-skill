@@ -56,9 +56,11 @@ def main():
 
     # grain suggested on already noisy image
     noise = out.get("texture", {}).get("noise_est", src.get("texture", {}).get("noise_est", 0.0)) or 0.0
-    grain = bool(rec.get("texture", {}).get("grain") not in (None, "none", False) or out.get("texture", {}).get("grain_ok") is False)
+    # roadmap: flag "grain SUGGESTED on an already noisy image" — only if grain is suggested in the recipe,
+    # NOT merely because the image itself is noisy (grain_ok=false). Honest.
+    grain = rec.get("texture", {}).get("grain") not in (None, "none", False)
     if grain and noise > a.noise_max:
-        flags.append({"check": "grain_on_noisy", "noise_est": noise, "max": a.noise_max, "note": "reduce grain; noise_est>2"})
+        flags.append({"check": "grain_on_noisy", "noise_est": noise, "max": a.noise_max, "note": "grain suggested on noisy image; reduce grain; noise_est>2"})
 
     result = {"schema": "cinematic-reference-lookup/guardrails@1", "pass": len(flags) == 0, "flags": flags,
               "action": "reduce intensity (bold->medium->subtle) + re-verify (Phase 4, max 2 rounds)" if flags else "ok",
