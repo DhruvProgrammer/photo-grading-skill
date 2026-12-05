@@ -1,0 +1,134 @@
+{
+  "schema": "cinematic-reference-lookup/image_report@1",
+  "meta": {
+    "width": 1126,
+    "height": 2000,
+    "mode": "RGB",
+    "max_side": 1600,
+    "exif": {}
+  },
+  "tone": {
+    "p1": 0.2,
+    "p5": 0.6,
+    "p50": 63.1,
+    "p95": 94.6,
+    "p99": 94.9,
+    "contrast_ratio": 0.94,
+    "clip_black_pct": 7.862,
+    "clip_white_pct": 0.0
+  },
+  "cast": {
+    "mid_r": 167.2,
+    "mid_g": 149.5,
+    "mid_b": 121.2,
+    "kelvin_shift_est": -2463.9,
+    "label": "warm"
+  },
+  "shadows": {
+    "hue": 126.8,
+    "sat": 70.6,
+    "luma_mean": 2.4,
+    "n": 360000
+  },
+  "midtones": {
+    "hue": 42.4,
+    "sat": 34.1,
+    "luma_mean": 61.7,
+    "n": 720000
+  },
+  "highlights": {
+    "hue": 30.8,
+    "sat": 9.3,
+    "luma_mean": 94.1,
+    "n": 360000
+  },
+  "global": {
+    "mean_sat": 36.6,
+    "sat_spread": 28.1
+  },
+  "dominant_colors": [
+    {
+      "hue": 72.5,
+      "sat": 7.1,
+      "pct": 30.3,
+      "L": 93.7
+    },
+    {
+      "hue": 142.4,
+      "sat": 100.0,
+      "pct": 27.8,
+      "L": 3.8
+    },
+    {
+      "hue": 77.1,
+      "sat": 55.1,
+      "pct": 18.1,
+      "L": 58.7
+    },
+    {
+      "hue": 72.6,
+      "sat": 12.4,
+      "pct": 12.1,
+      "L": 90.4
+    },
+    {
+      "hue": 104.6,
+      "sat": 40.7,
+      "pct": 11.6,
+      "L": 34.2
+    }
+  ],
+  "hue_hist_36": [
+    0.0002,
+    0.0425,
+    0.1596,
+    0.4077,
+    0.0356,
+    0.0143,
+    0.0133,
+    0.0103,
+    0.011,
+    0.0201,
+    0.0491,
+    0.0208,
+    0.0922,
+    0.0373,
+    0.0322,
+    0.021,
+    0.0046,
+    0.0029,
+    0.0244,
+    0.0003,
+    0.0001,
+    0.0001,
+    0.0001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "content": {
+    "skin_pct": 57.63,
+    "skin_present": true,
+    "skin_hue_median": 31.4,
+    "sky_pct": 0.0,
+    "scene": "interior",
+    "is_bw": false
+  },
+  "texture": {
+    "noise_est": 5.381,
+    "sharpness": 463.4,
+    "grain_ok": false
+  },
+  "confidence": "measured",
+  "notes": "NumPy+Pillow only; hue degrees 0-360; sat/luma 0-100; hue null if <5% sat>=3; circular-median hue; ignore sat<3 for hue; skin/sky/scene/noise/grain heuristics (min-area skin>1.5%); not a grade recommendation; can't verify blind; source unmutated."
+}
