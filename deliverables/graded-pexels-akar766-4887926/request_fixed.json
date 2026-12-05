@@ -1,0 +1,48 @@
+{
+  "schema": "photo-grading/request@1",
+  "project": {
+    "project_id": "akar-fixed",
+    "options": {
+      "overwrite": true
+    },
+    "source": {
+      "source_id": "source.jpg",
+      "path": "source.jpg"
+    },
+    "operations": [
+      {
+        "op_id": "corr",
+        "type": "PHOTO_CORRECTION",
+        "input": "source",
+        "parameters": {
+          "exposure": 0.1,
+          "contrast": 0,
+          "highlights": 5,
+          "shadows": 18,
+          "blacks": 7,
+          "whites": 6,
+          "white_balance_temperature": 6500,
+          "white_balance_tint": 4,
+          "saturation": 0,
+          "vibrance": 0,
+          "clarity": 0,
+          "sharpness": 0
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "output_id": "png",
+        "operation": "op:corr",
+        "path": "fixed.png",
+        "format": "png"
+      },
+      {
+        "output_id": "jpg",
+        "operation": "op:corr",
+        "path": "fixed.jpg",
+        "format": "jpg"
+      }
+    ]
+  }
+}
