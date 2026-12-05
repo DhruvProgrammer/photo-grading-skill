@@ -1,0 +1,38 @@
+{
+  "schema": "photo-grading/request@1",
+  "project": {
+    "project_id": "fixed-deblue",
+    "options": {
+      "overwrite": true
+    },
+    "source": {
+      "source_id": "fixed.png",
+      "path": "fixed.png"
+    },
+    "operations": [
+      {
+        "op_id": "hsv",
+        "type": "PHOTO_HSV",
+        "input": "source",
+        "parameters": {
+          "blue_saturation": -15,
+          "cyan_saturation": -15
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "output_id": "png",
+        "operation": "op:hsv",
+        "path": "fixed_deblue.png",
+        "format": "png"
+      },
+      {
+        "output_id": "jpg",
+        "operation": "op:hsv",
+        "path": "fixed_deblue.jpg",
+        "format": "jpg"
+      }
+    ]
+  }
+}
