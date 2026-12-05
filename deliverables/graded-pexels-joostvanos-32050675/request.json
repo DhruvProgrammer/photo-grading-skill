@@ -1,0 +1,48 @@
+{
+  "schema": "photo-grading/request@1",
+  "project": {
+    "project_id": "grade-restrained",
+    "options": {
+      "overwrite": true
+    },
+    "source": {
+      "source_id": "source.jpg",
+      "path": "source.jpg"
+    },
+    "operations": [
+      {
+        "op_id": "corr",
+        "type": "PHOTO_CORRECTION",
+        "input": "source",
+        "parameters": {
+          "exposure": 0.0,
+          "contrast": 4,
+          "highlights": -8,
+          "shadows": 3,
+          "blacks": 2,
+          "whites": -3,
+          "white_balance_temperature": 6500,
+          "white_balance_tint": 0,
+          "saturation": -4,
+          "vibrance": 0,
+          "clarity": 2,
+          "sharpness": 0
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "output_id": "png",
+        "operation": "op:corr",
+        "path": "graded.png",
+        "format": "png"
+      },
+      {
+        "output_id": "jpg",
+        "operation": "op:corr",
+        "path": "graded.jpg",
+        "format": "jpg"
+      }
+    ]
+  }
+}
